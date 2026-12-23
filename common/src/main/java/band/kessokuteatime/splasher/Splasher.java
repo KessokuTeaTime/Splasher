@@ -36,7 +36,7 @@ public final class Splasher {
 	private static boolean refreshRequested = true;
 	private static boolean titleInitialized;
 	private static boolean splashRendered;
-	private static Matrix3x2f inverseSplashPose;
+	private static final Matrix3x2f INVERSE_SPLASH_POSE = new Matrix3x2f();
 	private static int renderedTextWidth;
 	private static int color = DEFAULT_COLOR;
 	private static List<ChatFormatting> formattings = List.of();
@@ -59,6 +59,7 @@ public final class Splasher {
 	}
 
 	public static void onTitleScreenInitialized() {
+		beginFrame();
 		if (titleInitialized && config().texts.randomRate.onReload()) {
 			push();
 		}
@@ -88,24 +89,22 @@ public final class Splasher {
 	}
 
 	public static void captureSplashPose(Matrix3x2fc pose, int textWidth) {
-		Matrix3x2f inverse = new Matrix3x2f(pose);
-		if (!inverse.isFinite() || Math.abs(inverse.determinant()) < 1.0E-6F) {
-			inverseSplashPose = null;
+		if (!pose.isFinite() || Math.abs(pose.determinant()) < 1.0E-6F) {
 			splashRendered = false;
 			return;
 		}
 
-		inverseSplashPose = inverse.invert();
+		pose.invert(INVERSE_SPLASH_POSE);
 		renderedTextWidth = textWidth;
 		splashRendered = true;
 	}
 
 	public static boolean isMouseHovering(double screenWidth, double mouseX, double mouseY) {
-		if (!config().splashTextsEnabled || !splashRendered || inverseSplashPose == null) {
+		if (!config().splashTextsEnabled || !splashRendered) {
 			return false;
 		}
 
-		Vector2f local = inverseSplashPose.transformPosition((float) mouseX, (float) mouseY, new Vector2f());
+		Vector2f local = INVERSE_SPLASH_POSE.transformPosition((float) mouseX, (float) mouseY, new Vector2f());
 		float left = -(renderedTextWidth / 2);
 		return local.x >= left && local.x <= left + renderedTextWidth
 				&& local.y >= -8 && local.y <= 2;

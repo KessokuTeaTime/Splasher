@@ -35,14 +35,14 @@ public final class SplashTextSupplier {
 			return null;
 		}
 
-		int randomIndex = nextRandomIndex(poolSize);
 		if (config.festivalsEnabled) {
-			Component specialSplash = getSpecialSplash(user, randomIndex, config.followsClientLanguage);
+			Component specialSplash = getSpecialSplash(user, poolSize, config.followsClientLanguage);
 			if (specialSplash != null) {
 				return specialSplash;
 			}
 		}
 
+		int randomIndex = nextRandomIndex(poolSize);
 		if (randomIndex < vanilla.size()) {
 			if (config.followsClientLanguage) {
 				return Splasher.createTranslatedSplash("splash.minecraft." + randomIndex);
@@ -65,7 +65,7 @@ public final class SplashTextSupplier {
 		return new SplashTextLoader(path).load();
 	}
 
-	private static Component getSpecialSplash(User user, int randomIndex, boolean translate) {
+	private static Component getSpecialSplash(User user, int poolSize, boolean translate) {
 		MonthDay today = SpecialDates.dayNow();
 		if (today.equals(SpecialDates.CHRISTMAS)) {
 			return special("festival.splasher.x_mas", "Merry X-mas!", translate);
@@ -76,7 +76,7 @@ public final class SplashTextSupplier {
 		if (today.equals(SpecialDates.HALLOWEEN)) {
 			return special("festival.splasher.halloween", "OOoooOOOoooo! Spooky!", translate);
 		}
-		if (user != null && randomIndex == 42) {
+		if (user != null && RANDOM.nextInt(poolSize) == 42) {
 			String playerName = user.getName().toUpperCase(Locale.ROOT);
 			return translate
 					? Splasher.createTranslatedSplash("festival.splasher.is_you", playerName)
