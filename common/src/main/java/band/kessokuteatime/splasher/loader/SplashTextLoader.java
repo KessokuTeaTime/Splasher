@@ -24,13 +24,13 @@ public final class SplashTextLoader {
 			return List.of();
 		}
 
-		try {
-			List<String> splashes = Files.readAllLines(path, StandardCharsets.UTF_8);
+		try (var lines = Files.lines(path, StandardCharsets.UTF_8)) {
+			List<String> splashes = lines.filter(line -> !line.isBlank()).toList();
 			if (splashes.isEmpty() && shouldLogDebug()) {
 				Splasher.LOGGER.warn("Custom splash file {} is empty.", path.getFileName());
 			}
 			return splashes;
-		} catch (IOException exception) {
+		} catch (IOException | java.io.UncheckedIOException exception) {
 			if (Splasher.config().texts.randomRate != SplasherConfig.RandomRate.JEB) {
 				Splasher.LOGGER.error("Failed to read custom splash file {}.", path, exception);
 			}

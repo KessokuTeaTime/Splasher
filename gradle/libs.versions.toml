@@ -17,7 +17,7 @@ fabric-minecraft-range = ">=26.1 <=26.1.2"
 javafml = "4"
 neoforge = "26.1.2.86"
 neoforge-range = "[26.1.2.86,)"
-neoforge-minecraft-range = "[26.1,26.2)"
+neoforge-minecraft-range = "[26.1.2,26.2)"
 
 cloth-config = "26.1.154"
 modmenu = "18.0.0"
