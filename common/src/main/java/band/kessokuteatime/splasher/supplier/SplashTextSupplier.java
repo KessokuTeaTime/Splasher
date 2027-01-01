@@ -15,6 +15,14 @@ import java.util.List;
 import java.util.Locale;
 
 public final class SplashTextSupplier {
+	// Vanilla drops this line while loading splashes.txt (it matches the
+	// hardcoded hash check in SplashManager), so it is never part of the
+	// vanilla list handed to us and has no splash.minecraft.<index> key.
+	// It only enters the pool when the user opts in via showHiddenSplash.
+	static final String HIDDEN_SPLASH =
+			"This message will never appear on the splash screen, isn't that weird?";
+	private static final String HIDDEN_SPLASH_KEY = "splash.splasher.hidden";
+
 	private static final RandomSource RANDOM = RandomSource.createThreadLocalInstance();
 	private static int lastRandomIndex = -1;
 
@@ -27,7 +35,11 @@ public final class SplashTextSupplier {
 
 		List<Component> vanilla = source.vanilla() ? vanillaSplashes : List.of();
 		List<String> custom = source.custom() ? loadCustomSplashes(config) : List.of();
-		int poolSize = vanilla.size() + custom.size();
+		// The hidden splash gets its own slot after the vanilla entries so
+		// vanilla indices (and their splash.minecraft.<index> keys) stay
+		// exactly as they are when the option is off.
+		boolean includeHidden = config.texts.showHiddenSplash && !vanilla.isEmpty();
+		int poolSize = vanilla.size() + (includeHidden ? 1 : 0) + custom.size();
 		if (poolSize == 0) {
 			if (shouldLogDebug(config)) {
 				Splasher.LOGGER.warn("No splash texts are available for source {}.", source);
@@ -50,7 +62,14 @@ public final class SplashTextSupplier {
 			return Splasher.formatSplash(vanilla.get(randomIndex));
 		}
 
-		return Splasher.createLiteralSplash(custom.get(randomIndex - vanilla.size()));
+		if (includeHidden && randomIndex == vanilla.size()) {
+			return config.followsClientLanguage
+					? Splasher.createTranslatedSplash(HIDDEN_SPLASH_KEY)
+					: Splasher.createLiteralSplash(HIDDEN_SPLASH);
+		}
+
+		return Splasher.createLiteralSplash(
+				custom.get(randomIndex - vanilla.size() - (includeHidden ? 1 : 0)));
 	}
 
 	private static List<String> loadCustomSplashes(SplasherConfig config) {
