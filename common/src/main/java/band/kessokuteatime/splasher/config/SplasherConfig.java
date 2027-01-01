@@ -39,6 +39,9 @@ public final class SplasherConfig implements ConfigData {
 		public boolean colorful;
 		public boolean lefty;
 
+		@ConfigEntry.Gui.Tooltip
+		public boolean showHiddenSplash;
+
 		@ConfigEntry.Gui.EnumHandler(option = ConfigEntry.Gui.EnumHandler.EnumDisplayOption.BUTTON)
 		public RandomRate randomRate = RandomRate.ON_RELOAD_AND_CLICK;
 
