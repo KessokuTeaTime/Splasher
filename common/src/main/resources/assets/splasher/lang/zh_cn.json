@@ -33,7 +33,7 @@
 	"text.autoconfig.splasher.option.texts.source": "闪烁文本来源",
 
 	"text.autoconfig.splasher.option.texts.showHiddenSplash"          : "显示隐藏的闪烁文本",
-	"text.autoconfig.splasher.option.texts.showHiddenSplash.@Tooltip": "将原版故意隐藏的那条闪烁文本加入随机池",
+	"text.autoconfig.splasher.option.texts.showHiddenSplash.@Tooltip": "使用原版闪烁文本时，将 Minecraft 刻意隐藏的那条也加入随机池。",
 
 	"festival.splasher.x_mas"    : "圣诞快乐！",
 	"festival.splasher.new_year" : "新年快乐！",
