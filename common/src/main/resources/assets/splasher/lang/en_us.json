@@ -21,7 +21,7 @@
 	"text.autoconfig.splasher.option.texts.randomRate": "Random Generation Rate",
 	"text.autoconfig.splasher.option.texts.source": "Splash Texts Source",
 	"text.autoconfig.splasher.option.texts.showHiddenSplash": "Show Hidden Splash",
-	"text.autoconfig.splasher.option.texts.showHiddenSplash.@Tooltip": "Include the splash vanilla hides on purpose (\"This message will never appear on the splash screen, isn't that weird?\") in the random pool",
+	"text.autoconfig.splasher.option.texts.showHiddenSplash.@Tooltip": "Include the splash Minecraft intentionally hides when using vanilla splashes.",
 	"festival.splasher.x_mas": "Merry X-mas!",
 	"festival.splasher.new_year": "Happy new year!",
 	"festival.splasher.halloween": "OOoooOOOOooo! Spooky!",
